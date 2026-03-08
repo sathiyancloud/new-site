@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="{{ site.description }}">
+  <title>{% if page.title %}{{ page.title }} | {% endif %}{{ site.title }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+</head>
+<body class="page-home">
+  <header class="site-header">
+    <div class="wrap">
+      <a href="{{ '/' | relative_url }}" class="site-logo">{{ site.title }}</a>
+      <nav class="site-nav">
+        {% for item in site.navigation %}
+          <a href="{{ item.url | relative_url }}" {% if item.url == '/' %}{% if page.url == '/' or page.url == '' %}class="active"{% endif %}{% elsif page.url contains item.url %}class="active"{% endif %}>{{ item.title }}</a>
+        {% endfor %}
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    {% assign home = site.data.home %}
+
+    <section class="hero">
+      <div class="wrap hero__inner">
+        <h1 class="hero__title">{{ home.hero.title }}</h1>
+        <p class="hero__subtitle">{{ home.hero.subtitle }}</p>
+        <p class="hero__desc">{{ home.hero.description }}</p>
+        <div class="hero__cta">
+          <a href="{{ '/blog' | relative_url }}" class="btn btn--primary">Explore Blog</a>
+          <a href="{{ '/about' | relative_url }}" class="btn btn--secondary">Learn More</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--features">
+      <div class="wrap">
+        <h2 class="section__title">What You'll Find Here</h2>
+        <div class="features">
+          {% for f in home.features %}
+          <article class="feature-card">
+            <h3 class="feature-card__title">{{ f.title }}</h3>
+            <p class="feature-card__desc">{{ f.description }}</p>
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--audience">
+      <div class="wrap">
+        <h2 class="section__title">Who This Is For</h2>
+        <ul class="audience-list">
+          {% for item in home.audience %}
+          <li>{{ item }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section--cta">
+      <div class="wrap cta-block">
+        <p class="cta-block__text">{{ home.cta.tagline }}</p>
+        <div class="cta-block__links">
+          <a href="{{ '/blog' | relative_url }}" class="btn btn--primary">Read the Blog</a>
+          <a href="{{ '/contact' | relative_url }}" class="link-arrow">Get in Touch →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer__inner">
+      <p class="footer__copy">&copy; {{ 'now' | date: "%Y" }} {{ site.title }}. Made with care for learners.</p>
+    </div>
+  </footer>
+</body>
+</html>

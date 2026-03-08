@@ -8,7 +8,7 @@ author: Sathiyan
 markdown: kramdown
 permalink: /blog/:title/
 
-# Theme (using minima as base, but we override with custom CSS)
+# Theme - custom layouts override; minima provides base
 theme: minima
 
 # Navigation

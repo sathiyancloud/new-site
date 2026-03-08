@@ -7,32 +7,30 @@
   <title>{% if page.title %}{{ page.title }} | {% endif %}{{ site.title }}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
 </head>
-<body class="{% if page.url == '/' or page.url == '' %}page-home{% elsif page.url contains '/blog' %}page-blog{% elsif page.url contains '/about' %}page-about{% elsif page.url contains '/contact' %}page-contact{% elsif page.url contains '/session' %}page-session{% else %}page-default{% endif %}">
+<body class="page-inner">
   <header class="site-header">
-    <div class="container">
+    <div class="wrap">
       <a href="{{ '/' | relative_url }}" class="site-logo">{{ site.title }}</a>
       <nav class="site-nav">
         {% for item in site.navigation %}
-          <a href="{{ item.url | relative_url }}" {% if page.url == item.url %}class="active"{% endif %}>
-            {{ item.title }}
-          </a>
+          <a href="{{ item.url | relative_url }}" {% if item.url == '/' %}{% if page.url == '/' or page.url == '' %}class="active"{% endif %}{% elsif page.url contains item.url %}class="active"{% endif %}>{{ item.title }}</a>
         {% endfor %}
       </nav>
     </div>
   </header>
 
-  <main class="site-content">
-    <div class="container container--content">
+  <main class="site-content site-content--inner">
+    <div class="wrap wrap--narrow">
       {{ content }}
     </div>
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <p>&copy; {{ 'now' | date: "%Y" }} {{ site.title }}. Made with care for learners.</p>
+    <div class="wrap">
+      <p class="footer__copy">&copy; {{ 'now' | date: "%Y" }} {{ site.title }}. Made with care for learners.</p>
     </div>
   </footer>
 </body>

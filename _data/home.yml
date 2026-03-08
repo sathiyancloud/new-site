@@ -1,0 +1,23 @@
+hero:
+  title: "Welcome to SathiyanCloud"
+  subtitle: "Building a clear learning bridge from fundamentals to real-world Cloud & DevOps"
+  description: "If you're a student starting your IT career, or someone curious about cloud computing and DevOps, you're in the right place. This space is designed for learners who want practical, step-by-step guidance — without the overwhelming jargon."
+
+features:
+  - title: Beginner-friendly tutorials
+    description: Linux, Docker, Kubernetes, and cloud platforms
+  - title: Hands-on labs
+    description: Practice on your own computer
+  - title: Career guidance
+    description: Breaking into Cloud & DevOps roles
+  - title: Real-world context
+    description: Connects concepts to actual job scenarios
+
+audience:
+  - "Engineering and computer science students exploring IT careers"
+  - "Self-learners preparing for their first cloud or DevOps role"
+  - "Career changers looking for a structured path into tech"
+  - "Parents wanting to understand what their children are learning"
+
+cta:
+  tagline: "Every expert was once a beginner. Let's take the first step together."

@@ -1,20 +1,21 @@
-/* SathiyanCloud — Clean website UI (non-blog feel) */
+/* SathiyanCloud — Product website UI */
+/* Syne (headings) + DM Sans (body) */
 
 :root {
-  --bg: #fafbfc;
-  --surface: #ffffff;
-  --text: #0f172a;
-  --text-muted: #64748b;
-  --text-subtle: #94a3b8;
-  --accent: #3b82f6;
-  --accent-hover: #2563eb;
-  --accent-soft: rgba(59, 130, 246, 0.08);
-  --border: #e2e8f0;
-  --border-light: #f1f5f9;
-  --font: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: ui-monospace, 'SF Mono', monospace;
-  --max-w: 640px;
-  --radius: 8px;
+  --bg: #0a0a0f;
+  --surface: #12121a;
+  --surface-elevated: #1a1a24;
+  --text: #f4f4f5;
+  --text-muted: #a1a1aa;
+  --text-subtle: #71717a;
+  --accent: #06b6d4;
+  --accent-hover: #22d3ee;
+  --accent-soft: rgba(6, 182, 212, 0.15);
+  --border: rgba(255, 255, 255, 0.06);
+  --font-head: 'Syne', sans-serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --radius: 12px;
+  --radius-lg: 20px;
   --ease: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -30,44 +31,46 @@ html {
 }
 
 body {
-  font-family: var(--font);
+  font-family: var(--font-body);
   color: var(--text);
   background: var(--bg);
-  line-height: 1.6;
+  line-height: 1.65;
   min-height: 100vh;
-  display: flex;
-  flex-direction: column;
 }
 
-.container {
-  max-width: var(--max-w);
+.wrap {
+  max-width: 1100px;
   margin: 0 auto;
   padding: 0 1.5rem;
-  width: 100%;
 }
 
-/* Header — minimal, website-like */
+.wrap--narrow {
+  max-width: 680px;
+}
+
+/* Header — dark bar */
 .site-header {
   background: var(--surface);
+  border-bottom: 1px solid var(--border);
   padding: 1rem 0;
   position: sticky;
   top: 0;
   z-index: 100;
-  border-bottom: 1px solid var(--border-light);
 }
 
-.site-header .container {
+.site-header .wrap {
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 
 .site-logo {
-  font-size: 1.125rem;
-  font-weight: 600;
+  font-family: var(--font-head);
+  font-size: 1.25rem;
+  font-weight: 700;
   color: var(--text);
   text-decoration: none;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
 }
 
 .site-logo:hover {
@@ -76,21 +79,21 @@ body {
 
 .site-nav {
   display: flex;
-  gap: 0.25rem;
+  gap: 0.5rem;
 }
 
 .site-nav a {
-  font-size: 0.875rem;
+  font-size: 0.9rem;
   font-weight: 500;
   color: var(--text-muted);
   text-decoration: none;
-  padding: 0.5rem 0.75rem;
-  border-radius: var(--radius);
-  transition: color 0.15s var(--ease), background 0.15s var(--ease);
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  transition: color 0.2s var(--ease), background 0.2s var(--ease);
 }
 
 .site-nav a:hover {
-  color: var(--accent);
+  color: var(--text);
   background: var(--accent-soft);
 }
 
@@ -99,111 +102,263 @@ body {
   background: var(--accent-soft);
 }
 
-/* Main — generous spacing */
-.site-content {
-  flex: 1;
+/* —— Homepage —— */
+.site-main {
+  min-height: calc(100vh - 160px);
+}
+
+/* Hero */
+.hero {
+  padding: 5rem 0 6rem;
+  background: linear-gradient(180deg, var(--surface) 0%, var(--bg) 50%);
+  position: relative;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0.3;
+}
+
+.hero__inner {
+  text-align: center;
+}
+
+.hero__title {
+  font-family: var(--font-head);
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  margin-bottom: 1rem;
+  background: linear-gradient(135deg, var(--text) 0%, var(--text-muted) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero__subtitle {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+
+.hero__desc {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  max-width: 42ch;
+  margin: 0 auto 2.5rem;
+  line-height: 1.75;
+}
+
+.hero__cta {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: all 0.2s var(--ease);
+  cursor: pointer;
+}
+
+.btn--primary {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.btn--primary:hover {
+  background: var(--accent-hover);
+  color: var(--bg);
+  transform: translateY(-1px);
+}
+
+.btn--secondary {
+  background: var(--surface-elevated);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.btn--secondary:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: transparent;
+}
+
+/* Sections */
+.section {
   padding: 4rem 0;
 }
 
-/* Hero (home page only) — makes it feel like a website, not a blog */
-body.page-home .site-content > .container > h1:first-child {
-  font-size: 2.5rem;
+.section__title {
+  font-family: var(--font-head);
+  font-size: 1.75rem;
   font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.2;
-  margin-bottom: 1rem;
-  color: var(--text);
-}
-
-body.page-home .site-content > .container > p:first-of-type {
-  font-size: 1.25rem;
-  color: var(--text-muted);
-  font-weight: 500;
-  margin-bottom: 2rem;
-}
-
-body.page-home .intro {
-  max-width: 42ch;
-  margin-bottom: 3rem;
-}
-
-body.page-home .intro p {
-  font-size: 1.0625rem;
-  color: var(--text-muted);
-  line-height: 1.7;
-}
-
-body.page-home .site-content > .container > hr {
-  margin: 3rem 0 2rem;
-}
-
-/* Typography */
-h1, h2, h3, h4, h5, h6 {
-  font-weight: 600;
-  color: var(--text);
   letter-spacing: -0.02em;
-  line-height: 1.3;
+  margin-bottom: 2rem;
+  text-align: center;
 }
 
-h1 { font-size: 2rem; margin-bottom: 1rem; }
-h2 {
-  font-size: 1.25rem;
+/* Feature cards */
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+}
+
+.feature-card {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  transition: border-color 0.2s var(--ease), transform 0.2s var(--ease);
+}
+
+.feature-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.feature-card__title {
+  font-family: var(--font-head);
+  font-size: 1.1rem;
   font-weight: 600;
-  margin-top: 2.5rem;
-  margin-bottom: 0.75rem;
-  color: var(--text);
-}
-h3 { font-size: 1.1rem; margin-top: 1.5rem; margin-bottom: 0.5rem; }
-
-p {
-  margin-bottom: 1rem;
-  color: var(--text);
+  margin-bottom: 0.5rem;
 }
 
-a {
+.feature-card__desc {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* Audience list */
+.audience-list {
+  list-style: none;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.audience-list li {
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.5rem;
+  background: var(--surface-elevated);
+  border-radius: 8px;
+  border-left: 3px solid var(--accent);
+  font-size: 0.95rem;
+}
+
+.audience-list li:last-child {
+  margin-bottom: 0;
+}
+
+/* CTA block */
+.section--cta {
+  padding-bottom: 5rem;
+}
+
+.cta-block {
+  text-align: center;
+}
+
+.cta-block__text {
+  font-size: 1.25rem;
+  font-style: italic;
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+}
+
+.cta-block__links {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.link-arrow {
   color: var(--accent);
+  font-weight: 500;
   text-decoration: none;
 }
 
-a:hover {
+.link-arrow:hover {
   color: var(--accent-hover);
   text-decoration: underline;
 }
 
-ul, ol {
+/* Footer */
+.site-footer {
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--border);
+}
+
+.footer__copy {
+  font-size: 0.875rem;
+  color: var(--text-subtle);
+  text-align: center;
+  margin: 0;
+}
+
+/* —— Inner pages (About, Blog, Contact, Session) —— */
+.site-content--inner {
+  padding: 3rem 0 4rem;
+}
+
+.site-content--inner h1 {
+  font-family: var(--font-head);
+  font-size: 2.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 1rem;
+}
+
+.site-content--inner h2 {
+  font-family: var(--font-head);
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+}
+
+.site-content--inner h3 {
+  font-size: 1.1rem;
+  margin-top: 1.5rem;
+}
+
+.site-content--inner p {
+  margin-bottom: 1rem;
+}
+
+.site-content--inner a {
+  color: var(--accent);
+}
+
+.site-content--inner a:hover {
+  color: var(--accent-hover);
+}
+
+.site-content--inner ul,
+.site-content--inner ol {
   margin-bottom: 1rem;
   padding-left: 1.5em;
 }
 
-li {
-  margin-bottom: 0.25rem;
-}
-
-code {
-  font-family: var(--font-mono);
-  font-size: 0.875em;
-  background: var(--border-light);
-  color: var(--text);
-  padding: 0.15em 0.4em;
-  border-radius: 4px;
-}
-
-pre {
-  background: var(--text);
-  color: var(--bg);
-  padding: 1rem 1.25rem;
-  border-radius: var(--radius);
-  overflow-x: auto;
-  margin-bottom: 1rem;
-}
-
-pre code {
-  background: none;
-  padding: 0;
-  color: inherit;
-}
-
-blockquote {
+.site-content--inner blockquote {
   border-left: 3px solid var(--accent);
   padding-left: 1rem;
   margin: 1rem 0;
@@ -211,52 +366,41 @@ blockquote {
   font-style: italic;
 }
 
-hr {
+.site-content--inner hr {
   border: none;
   border-top: 1px solid var(--border);
   margin: 2rem 0;
 }
 
-/* Button — clean, subtle */
-.btn {
-  display: inline-block;
-  font-size: 0.9375rem;
-  font-weight: 500;
-  color: var(--surface);
-  background: var(--accent);
-  padding: 0.625rem 1.25rem;
+.site-content--inner code {
+  background: var(--surface-elevated);
+  padding: 0.2em 0.4em;
+  border-radius: 6px;
+  font-size: 0.9em;
+}
+
+.site-content--inner pre {
+  background: var(--surface);
+  padding: 1rem;
   border-radius: var(--radius);
-  text-decoration: none;
-  transition: background 0.15s var(--ease);
+  overflow-x: auto;
+  margin-bottom: 1rem;
 }
 
-.btn:hover {
-  background: var(--accent-hover);
-  color: var(--surface);
-  text-decoration: none;
+.site-content--inner pre code {
+  background: none;
+  padding: 0;
 }
 
-/* Blog page — clean list, not card-heavy */
-body.page-blog .site-content > .container > h1 {
-  font-size: 2rem;
-  margin-bottom: 0.5rem;
-}
-
-body.page-blog .site-content > .container > p {
-  color: var(--text-muted);
-  margin-bottom: 2rem;
-}
-
+/* Blog post list */
 .post-list {
   list-style: none;
   padding: 0;
-  margin: 0;
 }
 
 .post-list li {
-  padding: 1rem 0;
-  border-bottom: 1px solid var(--border-light);
-  margin: 0;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--border);
 }
 
 .post-list li:last-child {
@@ -264,62 +408,47 @@ body.page-blog .site-content > .container > p {
 }
 
 .post-meta {
-  font-size: 0.8125rem;
+  font-size: 0.8rem;
   color: var(--text-subtle);
-  margin-bottom: 0.25rem;
-}
-
-.post-title {
-  font-size: 1rem;
-  font-weight: 600;
-  margin: 0;
+  margin-bottom: 0.35rem;
 }
 
 .post-title a {
   color: var(--text);
+  font-family: var(--font-head);
+  font-weight: 600;
 }
 
 .post-title a:hover {
   color: var(--accent);
-  text-decoration: none;
 }
 
 .post-excerpt {
-  font-size: 0.9375rem;
+  font-size: 0.95rem;
   color: var(--text-muted);
-  margin-top: 0.25rem;
-  line-height: 1.5;
-}
-
-/* Inner pages (about, contact, session) — clean reading */
-body.page-about .site-content,
-body.page-contact .site-content,
-body.page-session .site-content {
-  padding-top: 3rem;
-}
-
-/* Footer — minimal */
-.site-footer {
-  padding: 1.5rem 0;
-  border-top: 1px solid var(--border-light);
-  background: var(--surface);
-}
-
-.site-footer p {
-  font-size: 0.8125rem;
-  color: var(--text-subtle);
-  text-align: center;
-  margin: 0;
+  margin-top: 0.35rem;
 }
 
 /* Responsive */
-@media (max-width: 600px) {
-  .site-header .container {
-    flex-direction: column;
-    align-items: flex-start;
+@media (max-width: 640px) {
+  .hero {
+    padding: 3rem 0 4rem;
   }
 
-  body.page-home .site-content > .container > h1:first-child {
-    font-size: 2rem;
+  .hero__cta {
+    flex-direction: column;
+  }
+
+  .btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .section {
+    padding: 2.5rem 0;
+  }
+
+  .features {
+    grid-template-columns: 1fr;
   }
 }
